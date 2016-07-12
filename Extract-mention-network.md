@@ -32,3 +32,5 @@ By parsing the sorted mentions, we can build for each couple of users between wh
 
 The output is
 > UserID1,UserID2,firstmentionUserID1toUserID2,lastmentionUserID1toUserID2,firstmentionUserID2toUserID1,lastmentionUserID2toUserID1,numbermentionUserID1toUserID2,numbermentionUserID2toUserID1
+
+Please note the possibility to select only reciprocal mentions (_--reciprocalMentions_) or all mentions (_--fullMentions_) by default all mentions are logged and one can filter on entries with field _numbermentionUserID1toUserID2_ and _numbermentionUserID2toUserID1_ being > 0.
