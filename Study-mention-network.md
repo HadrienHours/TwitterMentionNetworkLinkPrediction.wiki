@@ -8,6 +8,7 @@ To generate the list of period we use the function _createlistdates.py_ that tak
 
 with every date in epoch time (float) and length or overlap in seconds. The output file is a csvfile in the format
 > epochtime,epochtime
+
 marking the beginning and end of each period
 
 For each period, we extract the training period mention network and the testing period mention network. We then observe, for the users connected in the testing period mention network, what was the link overlap and hashtag similarity extracted from the testing period.
