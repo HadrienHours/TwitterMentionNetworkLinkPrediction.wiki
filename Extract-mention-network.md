@@ -23,3 +23,12 @@ We then sort the extracted mention according to user1, user2 and date (hence the
 or
 
 `./script_sort_mentions.sh filein.gz fileout.gz`
+
+# Build mention network
+
+By parsing the sorted mentions, we can build for each couple of users between who mention(s) happened the mention network. We simply need to record first and last mention in both directions and count that, at least, one happened in each direction.
+
+`python create_mention_list.py -i <(zcat filein.gz) | gzip > fileout.gz`
+
+The output is
+> UserID1,UserID2,firstmentionUserID1toUserID2,lastmentionUserID1toUserID2,firstmentionUserID2toUserID1,lastmentionUserID2toUserID1,numbermentionUserID1toUserID2,numbermentionUserID2toUserID1
