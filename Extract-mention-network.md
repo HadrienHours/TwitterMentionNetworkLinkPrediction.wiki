@@ -13,3 +13,13 @@ where _filein.gz_ is the compressed json file containing the tweets of a given p
 Please note that the default output is the standard output so that one can also use the function as:
 
 > python extract_mention_from_json_tweets.py -i <(zcat filein.gz) | gzip >  fileout.gz
+
+# Sort mentions
+
+We then sort the extracted mention according to user1, user2 and date (hence the direction). The function accepts as inputs csv and gz files
+
+> ./script_sort_mentions.sh filein.csv fileout.gz
+
+or
+
+> ./script_sort_mentions.sh filein.gz fileout.gz
