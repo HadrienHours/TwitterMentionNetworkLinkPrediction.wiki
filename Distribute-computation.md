@@ -15,3 +15,31 @@ Most scripts are using the same pieces of codes that consist in
 3. Check if a given worker has a screen session running
 4. If not, launch a job in a screen session on a remote machine
 5. Repeat
+
+
+We also wrote a script to check the list of screen sessions running on remote machines. The lines are copied here below:
+
+`#!/bin/bash
+NARGS=2
+
+if [ $# -ne $NARGS ]
+then
+    echo "Usage $(basename $0):<listmachines><username>"
+    exit 1
+fi
+
+listm=$1
+usern=$2
+
+while read line
+do
+
+    mac=$(echo $line | awk '{print $1}')
+    ns=$(ssh -n $usern@$mac "screen -ls" | egrep -i "socket[s]* in /var/run/screen" | awk '{print $1}')
+    if [ -z $ns ]
+    then
+        echo "No screen on $mac"
+    else
+        echo "$ns screen(s) on $mac"
+    fi
+done < <(cat $listm)`
