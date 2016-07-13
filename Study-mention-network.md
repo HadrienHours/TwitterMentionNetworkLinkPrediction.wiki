@@ -23,7 +23,24 @@ For each period, we extract the training period mention network and the testing 
 The first step consists in building the different mention networks.
 
 * Extract mentions: This step is actually performed in the inference of the mention network. All to do is sorting user,mentionee,time chronologically
-* Assign mentions to periods: This is done through the use of the function _extract\_mentions\_interval\_one\_interval\_20160331.py_
+* Assign mentions to periods: This is done through the use of the function _extract\_mentions\_interval\_one\_interval\_20160331.py_ . Please note that, for this step, we distribute the jobs among a set of different machines, each extracting mentions for a given period. The script is launched as
+
+`./script_distribute_extract_mentions.sh inputfile.gz outputdir.dir listPeriods.csv userName listMachines.tsv`
+
+where _inputfile.gz_ has the following format
+> uid,mid,ts
+
+sorted by ts
+
+listPeriodds.csv has the following format:
+
+> begin\_ts,end\_ts
+
+userName is the login to use to connect to remote machines
+
+listMachines.tsv has the following format:
+>machineName    virtualEnv (hadrien2/hadrien3)
+
 * Build mention network
 
 ## Extract hashtags
