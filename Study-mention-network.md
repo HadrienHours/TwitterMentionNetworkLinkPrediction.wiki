@@ -44,6 +44,8 @@ The first step consists in building the different mention networks.
 
         >machineName    virtualEnv (hadrien2/hadrien3)
 
+    Please note that in all script distributing jobs is a variable called debug that, if set to value 2, will print the command being launched on remote machine w/o actually launching them, for you to check manually if there is any issue.
+
 * Build mention network
 
 ## Extract hashtags
