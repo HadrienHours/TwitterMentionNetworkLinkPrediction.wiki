@@ -47,5 +47,16 @@ The first step consists in building the different mention networks.
     Please note that in all script distributing jobs is a variable called debug that, if set to value 2, will print the command being launched on remote machine w/o actually launching them, for you to check manually if there is any issue.
 
 * Build mention network
+    We sort the mentions, keeping only unique triplet 
+    > uid,mid,direction
+
+    From these unique triplet, we remove the direction and sort again, keeping only couples 
+    > uid,mid 
+
+    that appear twice or more. These couples of users reciprocally mention each others.
+
+    This action is distributed around several machines using the following command:
+    `script_distribute_extract_reciprocal_mentions.sh inputdir outputdir userName listmachines`
+    where the _userName_ and _listmachines_ are as defined before and the inputdir contains the files with the extracted mentions.
 
 ## Extract hashtags
