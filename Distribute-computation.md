@@ -8,7 +8,7 @@ The setting is the following:
 * A virtual environment installed on the netw drive to use packages such as sklearn, not always present on workers
 * A list of machine + virtualenv (python2 or python3)
 
-Most scripts are using the same pieces of codes that consists in
+Most scripts are using the same pieces of codes that consist in
 
 1. Poll the workers to see if they are alive
 2. Storing the list of available workers in a separate file
