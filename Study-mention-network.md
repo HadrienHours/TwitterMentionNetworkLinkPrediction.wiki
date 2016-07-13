@@ -56,7 +56,9 @@ The first step consists in building the different mention networks.
     that appear twice or more. These couples of users reciprocally mention each others.
 
     This action is distributed around several machines using the following command:
+
     `script_distribute_extract_reciprocal_mentions.sh inputdir outputdir userName listmachines`
+
     where the _userName_ and _listmachines_ are as defined before and the inputdir contains the files with the extracted mentions.
 
 ## Extract hashtags
