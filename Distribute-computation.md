@@ -19,10 +19,10 @@ Most scripts are using the same pieces of codes that consist in
 
 We also wrote a script to check the list of screen sessions running on remote machines. The lines are copied here below:
 
-`#!/bin/bash
+`\#!/bin/bash
 NARGS=2
 
-if [ $# -ne $NARGS ]
+if [ $\# -ne $NARGS ]
 then
     echo "Usage $(basename $0):<listmachines><username>"
     exit 1
