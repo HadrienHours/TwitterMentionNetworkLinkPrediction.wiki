@@ -29,14 +29,20 @@ The first step consists in building the different mention networks.
     `./script_distribute_extract_mentions.sh inputfile.gz outputdir.dir listPeriods.csv userName listMachines.tsv`
 
     where 
-    + _inputfile.gz_ has the following format
-    > uid,mid,ts
-    sorted by ts
+    + _inputfile.gz_ has the following format:
+
+        > uid,mid,ts
+
+        sorted by ts
     + listPeriodds.csv has the following format:
-    > begin\_ts,end\_ts
+
+        > begin\_ts,end\_ts
+
     + userName is the login to use to connect to remote machines
+
     + listMachines.tsv has the following format:
-    >machineName    virtualEnv (hadrien2/hadrien3)
+
+        >machineName    virtualEnv (hadrien2/hadrien3)
 
 * Build mention network
 
