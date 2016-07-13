@@ -11,6 +11,10 @@ with every date in epoch time (float) and length or overlap in seconds. The outp
 
 marking the beginning and end of each period
 
+Please note that, for the training period, setting overlap to 0 will create cumulative periods.
+
+`python createlistdates.py -d1 beginningdate -d2 finishingdate -s increaseStep -o outputfile`
+
 For each period, we extract the training period mention network and the testing period mention network. We then observe, for the users connected in the testing period mention network, what was the link overlap and hashtag similarity extracted from the testing period.
 
 # Extract mentions and hashtags
@@ -18,8 +22,8 @@ For each period, we extract the training period mention network and the testing 
 ## Build mention networks
 The first step consists in building the different mention networks.
 
-* Extract mentions
-* Assign mentions to periods
+* Extract mentions: This step is actually performed in the inference of the mention network. All to do is sorting user,mentionee,time chronologically
+* Assign mentions to periods: This is done through the use of the function _extract\_mentions\_interval\_one\_interval\_20160331.py_
 * Build mention network
 
 ## Extract hashtags
