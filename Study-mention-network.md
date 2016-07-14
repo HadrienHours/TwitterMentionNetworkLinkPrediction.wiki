@@ -62,3 +62,15 @@ The first step consists in building the different mention networks.
     where the _userName_ and _listmachines_ are as defined before and the inputdir contains the files with the extracted mentions.
 
 ## Extract hashtags
+
+This step consists in extracting, for the different periods, the list of hashtags used by each user and the information attached to these hashtags. This information being the _co-occurrence_ of hashtags and the _text_ a hashtag appear with.
+
+The first step is to extract from each tweet containing one or several hashtags the following information
+
+> ts,uid,hashtag,listOfWords
+
+Where the _ts_ is the time (epoch) at which the tweet was posted, the _uid_ the identifier of the user who posted this tweet, the _hashtag_ the hashtag present in the tweet and the _listOfWords_ the content of the corresponding tweet once removed the different mentions, hashtags, links and converting all the words to alpha-numeric format (lower case, no accent).
+
+This is implemented in the function `extractHashtagInformation.py` that is launched on the distributed set of machines with the command
+
+` ./script_distribute_extractHashTagInformation.sh listfiles.csv outputdir login listmachines`
