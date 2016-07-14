@@ -74,3 +74,13 @@ Where the _ts_ is the time (epoch) at which the tweet was posted, the _uid_ the 
 This is implemented in the function `extractHashtagInformation.py` that is launched on the distributed set of machines with the command
 
 ` ./script_distribute_extractHashTagInformation.sh listfiles.csv outputdir login listmachines`
+
+The second step is to assign the 
+
+> ts,uid,hashtag,listOfWords
+
+to the different training and testing periods. This done in the function `extractHashInfoPerPeriod.py` and distributed on the different machines using the function `script_distribute_extractHashInfoPerPeriod.sh`
+
+`./script_distribute_extractHashInfoPerPeriod.sh listPeriods.csv inputdir.dir outputdir.dir login listmachines`
+
+where the input directory is the output directory of the first step
