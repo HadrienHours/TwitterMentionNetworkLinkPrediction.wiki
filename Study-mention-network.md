@@ -90,3 +90,11 @@ This step consists in extracting, for the different periods, the list of hashtag
     The script distributed on the different machines extracts, for each month of observation, the inputs that match a given period. Then, using the script `script_regroup_period_hash_infos.sh` we regroup the different months matches as:
 
     `./script_regroup_period_hash_infos.sh listDated inputDir`
+
+* The third step is to extract for the training periods the set of hashtags attached to a given users and the set of words attached to a given hashtag.
+    + The extraction of user hashtag per period is done with the function `script_extract_userhashes_from_intervalfiles.sh` that is launched with the cmd:
+
+        `./script_distribute_extract_userhashes_fromintervalfiles.sh dirInput dirOutput listMachines login`
+    + The extraction hashtag words per period is done with the function `script_extract_hash_tweettxt_per_period.sh` and launched with the cmd:
+
+        `./script_distribute_extract_hash_tweettxt_per_period.sh dirInput dirOutput listMachines login`
