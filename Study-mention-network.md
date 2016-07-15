@@ -98,3 +98,13 @@ This step consists in extracting, for the different periods, the list of hashtag
     + The extraction hashtag words per period is done with the function `script_extract_hash_tweettxt_per_period.sh` and launched with the cmd:
 
         `./script_distribute_extract_hash_tweettxt_per_period.sh dirInput dirOutput listMachines login`
+
+# Infer hashtag categories
+
+In this part, we use hashtag tweet text to group hashtags. We use the DBSCAN algorithm from DATO software (now called TURI) that groups hashtag TF-IDF words using the cosine distance. We remove the top 1% of hashtag in term of occurrences in tweets and set the minimum number of tweets an hashtag should appear to be considered to **10**.
+
+# Compute user distance
+
+## User overlap
+
+## User hashtag similarity
