@@ -65,22 +65,26 @@ The first step consists in building the different mention networks.
 
 This step consists in extracting, for the different periods, the list of hashtags used by each user and the information attached to these hashtags. This information being the _co-occurrence_ of hashtags and the _text_ a hashtag appear with.
 
-The first step is to extract from each tweet containing one or several hashtags the following information
+* The first step is to extract from each tweet containing one or several hashtags the following information
+    
+    > ts,uid,hashtag,listOfWords
+    
+    Where the _ts_ is the time (epoch) at which the tweet was posted, the _uid_ the identifier of the user who posted this tweet, the _hashtag_ the hashtag present in the tweet and the _listOfWords_ the content of the corresponding tweet once removed the different mentions, hashtags, links and converting all the words to alpha-numeric format (lower case, no accent).
 
-> ts,uid,hashtag,listOfWords
+    This is implemented in the function `extractHashtagInformation.py` that is launched on the distributed set of machines with the command
 
-Where the _ts_ is the time (epoch) at which the tweet was posted, the _uid_ the identifier of the user who posted this tweet, the _hashtag_ the hashtag present in the tweet and the _listOfWords_ the content of the corresponding tweet once removed the different mentions, hashtags, links and converting all the words to alpha-numeric format (lower case, no accent).
+    ` ./script_distribute_extractHashTagInformation.sh listfiles.csv outputdir login listmachines`
 
-This is implemented in the function `extractHashtagInformation.py` that is launched on the distributed set of machines with the command
+* The second step is to assign the 
+    
+    > ts,uid,hashtag,listOfWords
+    
+    to the different training and testing periods. This done in the function `extractHashInfoPerPeriod.py` and distributed on the different machines using the function `script_distribute_extractHashInfoPerPeriod.sh`
+    
+    `./script_distribute_extractHashInfoPerPeriod.sh listPeriods.csv inputdir.dir outputdir.dir login listmachines`
+    
+    where the input directory is the output directory of the first step
 
-` ./script_distribute_extractHashTagInformation.sh listfiles.csv outputdir login listmachines`
+    The script distributed on the different machines extracts, for each month of observation, the inputs that match a given period. Then, using the script `script_regroup_period_hash_infos.sh` we regroup the different months matches as:
 
-The second step is to assign the 
-
-> ts,uid,hashtag,listOfWords
-
-to the different training and testing periods. This done in the function `extractHashInfoPerPeriod.py` and distributed on the different machines using the function `script_distribute_extractHashInfoPerPeriod.sh`
-
-`./script_distribute_extractHashInfoPerPeriod.sh listPeriods.csv inputdir.dir outputdir.dir login listmachines`
-
-where the input directory is the output directory of the first step
+    `./script_regroup_period_hash_infos.sh listDated inputDir`
