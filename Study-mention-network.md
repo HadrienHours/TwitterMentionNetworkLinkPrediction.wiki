@@ -19,6 +19,8 @@ For each period, we extract the training period mention network and the testing 
 
 # Extract mentions and hashtags
 
+This part corresponds to extract mentions, mention networks and hashtags for each of the training and testing periods. Function and results are stored in the folder _intervalfiles.dir_
+
 ## Build mention networks
 The first step consists in building the different mention networks.
 
