@@ -129,6 +129,8 @@ where the parameters _[param]_ are optional with default set values
 * _radius_ = 0.5
 * _minTweets_ = 10
 
+Note the parameters _minTweets_ that was mentioned before, while the removal of the top 1% hashtags is made automatically in the function `clusterhashtweets.py`
+
 ## Assign users hashtag categories
 
 # Compute user distance
