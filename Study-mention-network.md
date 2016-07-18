@@ -131,6 +131,13 @@ where the parameters _[param]_ are optional with default set values
 
 Note the parameters _minTweets_ that was mentioned before, while the removal of the top 1% hashtags is made automatically in the function `clusterhashtweets.py`
 
+Before assigning hashtag categories to users, one needs to reformat the output of the `clusterhashtweets.py` function (not all hashtags are assigned to a cluster). This is done by the function `script_reformat_hashlabels.sh`
+
+`script_reformat_hashlabels.sh dirInputs`
+
+note that this function remove un assigned hashtags, sort hashtags, compute the different cluster sizes. Original files and cluster sizes are stored in subdirectories _aux.dir_ and _sizes.dir_ respectively.
+
+
 ## Assign users hashtag categories
 
 # Compute user distance
