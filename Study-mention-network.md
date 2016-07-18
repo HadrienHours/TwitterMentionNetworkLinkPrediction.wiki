@@ -103,9 +103,25 @@ This step consists in extracting, for the different periods, the list of hashtag
 
 In this part, we use hashtag tweet text to group hashtags. We use the DBSCAN algorithm from DATO software (now called TURI) that groups hashtag TF-IDF words using the cosine distance. We remove the top 1% of hashtag in term of occurrences in tweets and set the minimum number of tweets an hashtag should appear to be considered to **10**.
 
-The DBSCAN algorithm requires several parameters. The _minimum number of neighbors_ for a point to be considered as a **_dense_** point and the _radius_ being the distance for a point to be considered part of another point neighborhood.
+The DBSCAN algorithm requires several parameters. The _minimum number of neighbors_ (_**N**_) for a point to be considered as a dense point and the _radius_ (_**R**_) being the distance for a point to be considered part of another point neighborhood.
 
-The choice of these two parameters was made in a parallel study that can be found [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/DBSCAN-parameterization)
+The choice of these two parameters was made in a parallel study that can be found [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/DBSCAN-parameterization) where we found that _**N=2**_ and _**R=0.5**_ was the best setting.
+
+## Group hashtags
+
+As a reminder we use the DBSCAN algorithm with the cosine distance, taken from [Turi](https://turi.com/) software (previously called Dato) 
+
+So far, as in previous cases, the virtual environment to activate is hard coded in the functions being run. One small change should be done to give the path to the virtual env as argument (simply by modifying the _listMachines_ file for example)
+
+The inputs taken by the function `clusterhashtweets.py` follow the format:
+
+> hashtag1, word1 word2 word3 word1 word4 word5
+> hashtag2, word6 word7 word1 word3 word8 word6
+> hashtag1, word3 word1 word3 word7 word8 word1
+> .....
+
+
+## Assign users hashtag categories
 
 # Compute user distance
 
