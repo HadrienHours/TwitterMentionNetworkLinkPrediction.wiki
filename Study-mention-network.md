@@ -120,6 +120,14 @@ The inputs taken by the function `clusterhashtweets.py` follow the format:
 > hashtag1, word3 word1 word3 word7 word8 word1  
 > .....  
 
+The function is distributed on the different machines (with the path to the dato virtual environment being hard coded as one path on the shared network drive see [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Distribute-computation)) and can be launched as:
+
+`script_distribute_dbscan.sh dirInputs dirOutputs userName listMachines [minNeighbors][radius] [minTweets]`
+
+where the parameters _[param]_ are optional with default set values
+* _minNeighbors_ = 2
+* _radius_ = 0.5
+* _minTweets_ = 10
 
 ## Assign users hashtag categories
 
