@@ -140,6 +140,12 @@ note that this function remove un assigned hashtags, sort hashtags, compute the 
 
 ## Assign users hashtag categories
 
+To assign each user his set of categories, one does just join two files for each period. The one extracted before that contains each user hashtags for each period, and the one just built in previous step with each hashtag category ID for each period. This is done with
+
+`./script_label_user_hashes.sh dirHashLabels dirUserHashes dirOut`
+
+
+
 # Compute user distance
 
 ## User overlap
