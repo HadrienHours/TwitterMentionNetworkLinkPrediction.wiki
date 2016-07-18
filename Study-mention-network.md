@@ -162,6 +162,14 @@ with dirInputs, the stream script output directory
 
 # Compute user distance
 
+Now that we have mentions and user hashtags, the next step is to compute the user distance based on the hashtag similarity and link overlap.
+
+The idea, in both cases, is to extract the users connected in th mention network of the testing period T. We then compute for these users the _link overlap_ and _hashtag similarity_ during the corresponding training period.
+
 ## User overlap
+
+The computation of user overlap is implemented in `compute_node_link_overlap_from_list.py`. To launch the distribution of the computation of a list of machines, one has to launch the following command:
+
+`./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut listPeriods login listMachines`
 
 ## User hashtag similarity
