@@ -115,10 +115,10 @@ So far, as in previous cases, the virtual environment to activate is hard coded 
 
 The inputs taken by the function `clusterhashtweets.py` follow the format:
 
-> hashtag1, word1 word2 word3 word1 word4 word5
-> hashtag2, word6 word7 word1 word3 word8 word6
-> hashtag1, word3 word1 word3 word7 word8 word1
-> .....
+> hashtag1, word1 word2 word3 word1 word4 word5  
+> hashtag2, word6 word7 word1 word3 word8 word6  
+> hashtag1, word3 word1 word3 word7 word8 word1  
+> .....  
 
 
 ## Assign users hashtag categories
