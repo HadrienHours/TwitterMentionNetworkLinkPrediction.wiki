@@ -153,8 +153,10 @@ The last step is formatting the user hashtag to simplify future distance computa
 To create these matrices, we first convert the previous output in streams, then these streams to vectors being stacked with the two following commands
 
 `./script_create_user_cat_stream.sh dirInputs dirOutputs`  
-with dirInputs, the directory where the files of user hashtag categories for each period are stored  
+with dirInputs, the directory where the files of user hashtag categories for each period are stored 
+ 
 then  
+
 `./script_create_user_cat_vectors.sh dirInputs dirOutputs`  
 with dirInputs, the stream script output directory
 
