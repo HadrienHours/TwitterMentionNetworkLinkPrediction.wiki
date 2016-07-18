@@ -138,13 +138,25 @@ Before assigning hashtag categories to users, one needs to reformat the output o
 note that this function remove un assigned hashtags, sort hashtags, compute the different cluster sizes. Original files and cluster sizes are stored in subdirectories _aux.dir_ and _sizes.dir_ respectively.
 
 
-## Assign users hashtag categories
+## Users hashtag categories
+
+### Assign user categories
 
 To assign each user his set of categories, one does just join two files for each period. The one extracted before that contains each user hashtags for each period, and the one just built in previous step with each hashtag category ID for each period. This is done with
 
 `./script_label_user_hashes.sh dirHashLabels dirUserHashes dirOut`
 
+### Create user category vectors
 
+The last step is formatting the user hashtag to simplify future distance computations. We simply create a matrix with a number of rows equals to the number of users and a number of columns equals to the number of categories. Each value of a given row, _i_, and column, _j_, represents the fraction of hashtags used by user, _i_, in the category, _j_.
+
+To create these matrices, we first convert the previous output in streams, then these streams to vectors being stacked with the two following commands
+
+`./script_create_user_cat_stream.sh dirInputs dirOutputs`  
+with dirInputs, the directory where the files of user hashtag categories for each period are stored  
+then  
+`./script_create_user_cat_vectors.sh dirInputs dirOutputs`  
+with dirInputs, the stream script output directory
 
 # Compute user distance
 
