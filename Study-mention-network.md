@@ -103,6 +103,10 @@ This step consists in extracting, for the different periods, the list of hashtag
 
 In this part, we use hashtag tweet text to group hashtags. We use the DBSCAN algorithm from DATO software (now called TURI) that groups hashtag TF-IDF words using the cosine distance. We remove the top 1% of hashtag in term of occurrences in tweets and set the minimum number of tweets an hashtag should appear to be considered to **10**.
 
+The DBSCAN algorithm requires several parameters. The _minimum number of neighbors_ for a point to be considered as a **_dense_** point and the _radius_ being the distance for a point to be considered part of another point neighborhood.
+
+The choice of these two parameters was made in a parallel study that can be found [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/DBSCAN-parameterization)
+
 # Compute user distance
 
 ## User overlap
