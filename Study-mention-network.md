@@ -180,6 +180,10 @@ where _listFiles_ contains the full path to TGZ files of monthly observed tweets
 `./script_distribute_extract_first_time_activity.sh dirInputs dirOutputs login listMachines`,  
 where _dirInputs_ is previous set _dirOutputs_
 
+`zcat dirOutputs/*.tgz | gzip > fileAllMonthsUserActivity.tgz`,  
+this command could be optimized but first sorting/filtering on month user first activity makes the following cmd faster  
+`script_extract_user_first_time_activity.sh fileAllMonthsUserActivity.tgz fileAllMonthsUserFirstActivity.tgz`
+
 
 
 ### Overlap computation
