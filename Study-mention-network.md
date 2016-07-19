@@ -184,7 +184,7 @@ where _dirInputs_ is previous set _dirOutputs_
 this command could be optimized but first sorting/filtering on month user first activity makes the following cmd faster  
 `script_extract_user_first_time_activity.sh fileAllMonthsUserActivity.tgz fileAllMonthsUserFirstActivity.tgz`
 
-
+`./script_distribute_extract_user_per_period.sh fileAllMonthsUserFirstActivity.tgz listEndPeriod.csv output.dir login listMachines`
 
 ### Overlap computation
 
