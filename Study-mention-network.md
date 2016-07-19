@@ -168,6 +168,22 @@ The idea, in both cases, is to extract the users connected in th mention network
 
 ## User overlap
 
+### Compute user first time activity
+
+In the computation of user overlap, we consider all users whose activity has been observed so far. We look at users who are connected in the mention graph corresponding to the testing period _Mi_. For these users we compute the overlap in the mention graph corresponding to the training period _Pi_. However, it does not make sense to consider users who have never been in the period of observation up to the end of _Pi_. Therefore, a preliminary work is to extract, for each training period, the list of users that have been observed so far.
+
+This is done by first extracting user time of activity, `extract_user_activity.py`, then extracting user first time activity, `extract_user_first_activity.py` and eventually assigning the users to the different periods, `extract_user_perperiod.py`. In this order, the sequence of script to distribute these jobs on the different machines are launched as follows.
+
+`./script_distribute_extract_userActivity.sh listFiles dirOutputs login listMachines`,  
+where _listFiles_ contains the full path to TGZ files of monthly observed tweets
+
+`./script_distribute_extract_first_time_activity.sh dirInputs dirOutputs login listMachines`,  
+where _dirInputs_ is previous set _dirOutputs_
+
+
+
+### Overlap computation
+
 The computation of user overlap is implemented in `compute_node_link_overlap_from_list.py`. To launch the distribution of the computation of a list of machines, one has to launch the following command:
 
 `./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut listPeriods login listMachines`
