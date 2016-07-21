@@ -190,6 +190,12 @@ this command could be optimized but first sorting/filtering on month user first 
 
 The computation of user overlap is implemented in `compute_node_link_overlap_from_list.py`. To launch the distribution of the computation of a list of machines, one has to launch the following command:
 
-`./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut listPeriods login listMachines`
+`./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut login listMachines`,  
+with 
+* dirTrain: folder containing the training period mentions
+* dirTest: folder containing the testing period mentions
+* dirUser: folder containing the user activity for each training period, as inferred in previous section  
+
+Please note that this step is quite long to run (>12h)
 
 ## User hashtag similarity
