@@ -199,3 +199,11 @@ with
 Please note that this step is quite long to run (>12h)
 
 ## User hashtag similarity
+
+The function computing user hashtag similarity is computing hashtag similarity for users connected in the mention network of the testing period, _Mi_, based on the hashtags used by these users during the training period, _Pi_. In addition, this function computes the _baseline_ that is the hashtag similarity between users picked randomly among the users that have observed during the training period, _Pi_.
+
+The function responsible of this computation is called `computeaverageusersimilarity.py` and the distribution of the computation of the hashtag similarity for the different periods on different machines is launched with:  
+`./script_distribute_random_average_similarity_computation.sh HashtagVectors.dir TestingMentions.dir output.dir login listMachines`,  
+where:  
+* HashtagVectors.dir contains the list of users observed in the different training periods with, for each user, the vector of the occurrences of the hashtags he/she used in the different inferred categories
+* TestingMentions.dir contains the list of mentions happening during the different testing periods
