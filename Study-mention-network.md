@@ -215,11 +215,11 @@ where _AverageSimNeighborRandom.dir_ is the output directory of the previous com
 ---
 For plotting, one might want to reformat the results and obtain the number of mentions and tweets for the different training and testing periods. While not central to our study the following lines give some commands to do it.  
  * Obtain the number of training/testing mentions per period: Taking back the folder storing the mentions per period, training and testing. One can simply generate a csv file with number of mention per period with the cmd:  
-    for l in dirMentions/*.tgz  
+    `for l in dirMentions/*.tgz  
     do  
         per=$(echo $l | egrep -o "[0-9]{10}\_[0-9]{10}")  
         nl=$(zcat $l | wc -l | awk '{print $1}')  
         echo "$per,$nl  
-    done > fileout.csv  
+    done > fileout.csv`
 
 ---
