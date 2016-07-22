@@ -207,3 +207,7 @@ The function responsible of this computation is called `computeaverageusersimila
 where:  
 * HashtagVectors.dir contains the list of users observed in the different training periods with, for each user, the vector of the occurrences of the hashtags he/she used in the different inferred categories
 * TestingMentions.dir contains the list of mentions happening during the different testing periods
+
+Eventually, to generate the summary file with average hashtag similarity for connected vs random users for each testing period, one can use the following command:  
+`./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout`,  
+where _AverageSimNeighborRandom.dir_ is the output directory of the previous command.
