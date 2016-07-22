@@ -198,17 +198,17 @@ This is done by first extracting user time of activity, `extract_user_activity.p
 
 ```bash
 ./script_distribute_extract_userActivity.sh listFiles dirOutputs login listMachines
-```,  
+```  
 where _listFiles_ contains the full path to TGZ files of monthly observed tweets
 
 ```bash
 ./script_distribute_extract_first_time_activity.sh dirInputs dirOutputs login listMachines
-```,  
+```  
 where _dirInputs_ is previous set _dirOutputs_
 
 ```bash
 zcat dirOutputs/*.tgz | gzip > fileAllMonthsUserActivity.tgz
-```,  
+```    
 this command could be optimized but first sorting/filtering on month user first activity makes the following cmd faster  
 ```bash
 script_extract_user_first_time_activity.sh fileAllMonthsUserActivity.tgz fileAllMonthsUserFirstActivity.tgz
@@ -224,7 +224,7 @@ The computation of user overlap is implemented in `compute_node_link_overlap_fro
 
 ```bash
 ./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut login listMachines
-```,  
+```  
 with 
 * dirTrain: folder containing the training period mentions
 * dirTest: folder containing the testing period mentions
@@ -239,7 +239,7 @@ The function computing user hashtag similarity is computing hashtag similarity f
 The function responsible of this computation is called `computeaverageusersimilarity.py` and the distribution of the computation of the hashtag similarity for the different periods on different machines is launched with:  
 ```bash
 ./script_distribute_random_average_similarity_computation.sh HashtagVectors.dir TestingMentions.dir output.dir login listMachines
-```,  
+```    
 where:  
 * HashtagVectors.dir contains the list of users observed in the different training periods with, for each user, the vector of the occurrences of the hashtags he/she used in the different inferred categories
 * TestingMentions.dir contains the list of mentions happening during the different testing periods
@@ -247,7 +247,7 @@ where:
 Eventually, to generate the summary file with average hashtag similarity for connected vs random users for each testing period, one can use the following command:  
 ```bash
 ./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout
-```,  
+```  
 where _AverageSimNeighborRandom.dir_ is the output directory of the previous command.
 
 ---
