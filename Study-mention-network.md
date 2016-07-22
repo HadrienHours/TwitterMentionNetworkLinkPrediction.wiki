@@ -37,13 +37,17 @@ The first step consists in building the different mention networks.
     ./script_distribute_extract_mentions.sh inputfile.gz outputdir.dir listPeriods.csv userName listMachines.tsv
     ```  
     where 
-    + _inputfile.gz_ has the following format:  
-        > uid,mid,ts  
+    + _inputfile.gz_ has the following format: 
+ 
+        > uid,mid,ts
+
         sorted by ts
-    + listPeriodds.csv has the following format:  
+    + listPeriodds.csv has the following format: 
+ 
         > begin\_ts,end\_ts  
     + userName is the login to use to connect to remote machines
     + listMachines.tsv has the following format:  
+
         >machineName    virtualEnv (hadrien2/hadrien3)
 
     Please note that in all script distributing jobs is a variable called debug that, if set to value 2, will print the command being launched on remote machine w/o actually launching them, for you to check manually if there is any issue.
@@ -79,25 +83,34 @@ This step consists in extracting, for the different periods, the list of hashtag
     ```
 
 * The second step is to assign the 
+
     > ts,uid,hashtag,listOfWords
     
     to the different training and testing periods. This done in the function `extractHashInfoPerPeriod.py` and distributed on the different machines using the function `script_distribute_extractHashInfoPerPeriod.sh`
     
-    `./script_distribute_extractHashInfoPerPeriod.sh listPeriods.csv inputdir.dir outputdir.dir login listmachines`
+    ```bash
+    ./script_distribute_extractHashInfoPerPeriod.sh listPeriods.csv inputdir.dir outputdir.dir login listmachines
+    ```
     
     where the input directory is the output directory of the first step
 
     The script distributed on the different machines extracts, for each month of observation, the inputs that match a given period. Then, using the script `script_regroup_period_hash_infos.sh` we regroup the different months matches as:
 
-    `./script_regroup_period_hash_infos.sh listDated inputDir`
+    ```bash
+    ./script_regroup_period_hash_infos.sh listDated inputDir
+    ```
 
 * The third step is to extract for the training periods the set of hashtags attached to a given users and the set of words attached to a given hashtag.
     + The extraction of user hashtag per period is done with the function `script_extract_userhashes_from_intervalfiles.sh` that is launched with the cmd:
 
-        `./script_distribute_extract_userhashes_fromintervalfiles.sh dirInput dirOutput listMachines login`
+        ```
+        ./script_distribute_extract_userhashes_fromintervalfiles.sh dirInput dirOutput listMachines login
+        ```
     + The extraction hashtag words per period is done with the function `script_extract_hash_tweettxt_per_period.sh` and launched with the cmd:
 
-        `./script_distribute_extract_hash_tweettxt_per_period.sh dirInput dirOutput listMachines login`
+        ```bash
+        ./script_distribute_extract_hash_tweettxt_per_period.sh dirInput dirOutput listMachines login
+        ```
 
 # Infer hashtag categories
 
@@ -122,8 +135,9 @@ The inputs taken by the function `clusterhashtweets.py` follow the format:
 
 The function is distributed on the different machines (with the path to the dato virtual environment being hard coded as one path on the shared network drive see [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Distribute-computation)) and can be launched as:
 
-`script_distribute_dbscan.sh dirInputs dirOutputs userName listMachines [minNeighbors][radius] [minTweets]`
-
+```bash
+script_distribute_dbscan.sh dirInputs dirOutputs userName listMachines [minNeighbors][radius] [minTweets]
+```  
 where the parameters _[param]_ are optional with default set values
 * _minNeighbors_ = 2
 * _radius_ = 0.5
@@ -133,7 +147,9 @@ Note the parameters _minTweets_ that was mentioned before, while the removal of 
 
 Before assigning hashtag categories to users, one needs to reformat the output of the `clusterhashtweets.py` function (not all hashtags are assigned to a cluster). This is done by the function `script_reformat_hashlabels.sh`
 
-`script_reformat_hashlabels.sh dirInputs`
+```bash
+script_reformat_hashlabels.sh dirInputs
+```
 
 note that this function remove un assigned hashtags, sort hashtags, compute the different cluster sizes. Original files and cluster sizes are stored in subdirectories _aux.dir_ and _sizes.dir_ respectively.
 
@@ -144,7 +160,9 @@ note that this function remove un assigned hashtags, sort hashtags, compute the 
 
 To assign each user his set of categories, one does just join two files for each period. The one extracted before that contains each user hashtags for each period, and the one just built in previous step with each hashtag category ID for each period. This is done with
 
-`./script_label_user_hashes.sh dirHashLabels dirUserHashes dirOut`
+```bash
+./script_label_user_hashes.sh dirHashLabels dirUserHashes dirOut
+```
 
 ### Create user category vectors
 
@@ -152,12 +170,16 @@ The last step is formatting the user hashtag to simplify future distance computa
 
 To create these matrices, we first convert the previous output in streams, then these streams to vectors being stacked with the two following commands
 
-`./script_create_user_cat_stream.sh dirInputs dirOutputs`  
+```bash
+./script_create_user_cat_stream.sh dirInputs dirOutputs
+```  
 with dirInputs, the directory where the files of user hashtag categories for each period are stored 
  
 then  
 
-`./script_create_user_cat_vectors.sh dirInputs dirOutputs`  
+```bash
+./script_create_user_cat_vectors.sh dirInputs dirOutputs
+```  
 with dirInputs, the stream script output directory
 
 # Compute user distance
@@ -174,42 +196,58 @@ In the computation of user overlap, we consider all users whose activity has bee
 
 This is done by first extracting user time of activity, `extract_user_activity.py`, then extracting user first time activity, `extract_user_first_activity.py` and eventually assigning the users to the different periods, `extract_user_perperiod.py`. In this order, the sequence of script to distribute these jobs on the different machines are launched as follows.
 
-`./script_distribute_extract_userActivity.sh listFiles dirOutputs login listMachines`,  
+```bash
+./script_distribute_extract_userActivity.sh listFiles dirOutputs login listMachines
+```,  
 where _listFiles_ contains the full path to TGZ files of monthly observed tweets
 
-`./script_distribute_extract_first_time_activity.sh dirInputs dirOutputs login listMachines`,  
+```bash
+./script_distribute_extract_first_time_activity.sh dirInputs dirOutputs login listMachines
+```,  
 where _dirInputs_ is previous set _dirOutputs_
 
-`zcat dirOutputs/*.tgz | gzip > fileAllMonthsUserActivity.tgz`,  
+```bash
+zcat dirOutputs/*.tgz | gzip > fileAllMonthsUserActivity.tgz
+```,  
 this command could be optimized but first sorting/filtering on month user first activity makes the following cmd faster  
-`script_extract_user_first_time_activity.sh fileAllMonthsUserActivity.tgz fileAllMonthsUserFirstActivity.tgz`
+```bash
+script_extract_user_first_time_activity.sh fileAllMonthsUserActivity.tgz fileAllMonthsUserFirstActivity.tgz
+```
 
-`./script_distribute_extract_user_per_period.sh fileAllMonthsUserFirstActivity.tgz listEndPeriod.csv output.dir login listMachines`
+```bash
+./script_distribute_extract_user_per_period.sh fileAllMonthsUserFirstActivity.tgz listEndPeriod.csv output.dir login listMachines
+```
 
 ### Overlap computation
 
 The computation of user overlap is implemented in `compute_node_link_overlap_from_list.py`. To launch the distribution of the computation of a list of machines, one has to launch the following command:
 
-`./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut login listMachines`,  
+```bash
+./distribute_overlap_comptuation.sh dirTrain dirTest dirUsers dirOut login listMachines
+```,  
 with 
 * dirTrain: folder containing the training period mentions
 * dirTest: folder containing the testing period mentions
 * dirUser: folder containing the user activity for each training period, as inferred in previous section  
 
-Please note that this step is quite long to run (>12h)
+Please note that this step is quite long to run (>24h)
 
 ## User hashtag similarity
 
 The function computing user hashtag similarity is computing hashtag similarity for users connected in the mention network of the testing period, _Mi_, based on the hashtags used by these users during the training period, _Pi_. In addition, this function computes the _baseline_ that is the hashtag similarity between users picked randomly among the users that have observed during the training period, _Pi_.
 
 The function responsible of this computation is called `computeaverageusersimilarity.py` and the distribution of the computation of the hashtag similarity for the different periods on different machines is launched with:  
-`./script_distribute_random_average_similarity_computation.sh HashtagVectors.dir TestingMentions.dir output.dir login listMachines`,  
+```bash
+./script_distribute_random_average_similarity_computation.sh HashtagVectors.dir TestingMentions.dir output.dir login listMachines
+```,  
 where:  
 * HashtagVectors.dir contains the list of users observed in the different training periods with, for each user, the vector of the occurrences of the hashtags he/she used in the different inferred categories
 * TestingMentions.dir contains the list of mentions happening during the different testing periods
 
 Eventually, to generate the summary file with average hashtag similarity for connected vs random users for each testing period, one can use the following command:  
-`./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout`,  
+```bash
+./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout
+```,  
 where _AverageSimNeighborRandom.dir_ is the output directory of the previous command.
 
 ---
