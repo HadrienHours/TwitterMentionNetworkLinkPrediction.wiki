@@ -4,7 +4,10 @@ Please note for this part of the project we work with a specific timeline. Our p
 
 To generate the list of period we use the function _createlistdates.py_ that takes as input first and last date, period length and overlap
 
-`python createlistdates.py -d1 beginingdate -d2 finishingdate -s periodLenght -l overlap -o outputfile`
+```bash
+python createlistdates.py -d1 beginingdate -d2 finishingdate -s periodLenght -l overlap -o outputfile
+```
+
 
 with every date in epoch time (float) and length or overlap in seconds. The output file is a csvfile in the format
 > epochtime,epochtime
@@ -13,7 +16,9 @@ marking the beginning and end of each period
 
 Please note that, for the training period, setting overlap to 0 will create cumulative periods.
 
-`python createlistdates.py -d1 beginningdate -d2 finishingdate -s increaseStep -o outputfile`
+```bash
+python createlistdates.py -d1 beginningdate -d2 finishingdate -s increaseStep -o outputfile
+```
 
 For each period, we extract the training period mention network and the testing period mention network. We then observe, for the users connected in the testing period mention network, what was the link overlap and hashtag similarity extracted from the testing period.
 
@@ -28,22 +33,17 @@ The first step consists in building the different mention networks.
 * Assign mentions to periods: This is done through the use of the function _extract\_mentions\_interval\_one\_interval\_20160331.py_ . 
 
     Please note that, for this step, we distribute the jobs among a set of different machines, each extracting mentions for a given period. The script is launched as
-    `./script_distribute_extract_mentions.sh inputfile.gz outputdir.dir listPeriods.csv userName listMachines.tsv`
-
+    ```bash
+    ./script_distribute_extract_mentions.sh inputfile.gz outputdir.dir listPeriods.csv userName listMachines.tsv
+    ```  
     where 
-    + _inputfile.gz_ has the following format:
-
-        > uid,mid,ts
-
+    + _inputfile.gz_ has the following format:  
+        > uid,mid,ts  
         sorted by ts
-    + listPeriodds.csv has the following format:
-
-        > begin\_ts,end\_ts
-
+    + listPeriodds.csv has the following format:  
+        > begin\_ts,end\_ts  
     + userName is the login to use to connect to remote machines
-
-    + listMachines.tsv has the following format:
-
+    + listMachines.tsv has the following format:  
         >machineName    virtualEnv (hadrien2/hadrien3)
 
     Please note that in all script distributing jobs is a variable called debug that, if set to value 2, will print the command being launched on remote machine w/o actually launching them, for you to check manually if there is any issue.
@@ -59,26 +59,26 @@ The first step consists in building the different mention networks.
 
     This action is distributed around several machines using the following command:
 
-    `script_distribute_extract_reciprocal_mentions.sh inputdir outputdir userName listmachines`
-
+    ```bash
+    script_distribute_extract_reciprocal_mentions.sh inputdir outputdir userName listmachines
+    ```  
     where the _userName_ and _listmachines_ are as defined before and the inputdir contains the files with the extracted mentions.
 
 ## Extract hashtags
 
 This step consists in extracting, for the different periods, the list of hashtags used by each user and the information attached to these hashtags. This information being the _co-occurrence_ of hashtags and the _text_ a hashtag appear with.
 
-* The first step is to extract from each tweet containing one or several hashtags the following information
-    
-    > ts,uid,hashtag,listOfWords
-    
+* The first step is to extract from each tweet containing one or several hashtags the following information  
+    > ts,uid,hashtag,listOfWords  
     Where the _ts_ is the time (epoch) at which the tweet was posted, the _uid_ the identifier of the user who posted this tweet, the _hashtag_ the hashtag present in the tweet and the _listOfWords_ the content of the corresponding tweet once removed the different mentions, hashtags, links and converting all the words to alpha-numeric format (lower case, no accent).
 
     This is implemented in the function `extractHashtagInformation.py` that is launched on the distributed set of machines with the command
 
-    ` ./script_distribute_extractHashTagInformation.sh listfiles.csv outputdir login listmachines`
+    ```bash
+    ./script_distribute_extractHashTagInformation.sh listfiles.csv outputdir login listmachines
+    ```
 
 * The second step is to assign the 
-    
     > ts,uid,hashtag,listOfWords
     
     to the different training and testing periods. This done in the function `extractHashInfoPerPeriod.py` and distributed on the different machines using the function `script_distribute_extractHashInfoPerPeriod.sh`
