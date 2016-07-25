@@ -12,6 +12,11 @@ Therefore, the list of steps is as follows:
 
 # Overlap
 
+Therefore, the first step is to compute the link overlap between users sharing one common neighbor. This is implemented in the function `compute_overlap_score_from_mention_neighbor_dist.py` and distributed on several machines with the following command:  
+```bash
+./distribute_overlap_compuation.sh: dirTrainingMentions dirOut login listMachines
+```
+
 # Hasthag similarity
 
 # Score
