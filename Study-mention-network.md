@@ -267,4 +267,12 @@ done > fileout.csv
 ```bash
 ./script_countTweetPerPeriod.sh DirMonthActivity.dir/  list_periods.csv fileout.csv
 ```
+ * format input for plotting:
+```bash
+paste -d , numberTweetPerTrainingPeriod.csv numberTweetPerTestingPeriod.csv numberMentionsPerTrainingPeriod.csv numberMentionsPerTestingPeriod.csv resultsHashtagSimilarity.csv |awk -F , 'BEGIN{OFS=","}{print $11,$3,$6,$8,$10,$12,$13}' > inputFileToPlot.csv
+``` 
+ * Plot the hashtag similarity with network statistics
+```bash
+python plotClosenessWithNbUsrs_withTrainingPeriodMentionNewtorkSize_and_nb_tweets.py -i inputFilePlot.csv -o output.jpg --notitle --log
+```
 ---
