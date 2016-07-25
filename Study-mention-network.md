@@ -1,6 +1,6 @@
 # Introduction
 
-This part is divided in the following steps:
+This part is divided in the following steps: [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network#evolving-network-training-and-testing-periods)
 * Dividing our period of observation into training and testing periods
 * Extract hashtags and mentions for the different periods: [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network#extract-mentions-and-hashtags)
 * Build hashtag categories: [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network#infer-hashtag-categories)
