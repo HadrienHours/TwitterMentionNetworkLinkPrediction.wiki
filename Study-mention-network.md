@@ -263,4 +263,8 @@ do
 done > fileout.csv
 ```
 
+ * Obtain the number of training/testing tweets per periods.
+```bash
+./script_countTweetPerPeriod.sh DirMonthActivity.dir/  list_periods.csv fileout.csv
+```
 ---
