@@ -1,5 +1,15 @@
 # Introduction
 
+The main idea behind predicting mention links in the Twitter mention network is to assign to each potential link a given score and pick the links with highest score as candidate for future links.
+
+However, one cannot adopt such simplistic strategy as it would require considering all possible links (n^2). A simplification used in our (first) approach is to only consider links with a non zero potential overlap, translating in considering only links sharing (at least) one common neighbor.
+
+Therefore, the list of steps is as follows:
+* Compute overlap for all users (nodes) that share at least one neighbor
+* Compute hashtag similarity for users with a non zero overlap
+* Compute scores for these users as \alpha * overlap + \beta*hashtagSimilarity
+* Select top k candidates using a given threshold that maximize a given optimization score (F2score)
+
 # Overlap
 
 # Hasthag similarity
