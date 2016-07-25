@@ -1,4 +1,4 @@
-# TABLE OF CONTENTS
+# WIKI TABLE OF CONTENTS
 
 * [Home](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki)
  + [Processing framewror](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Distribute-computation)
