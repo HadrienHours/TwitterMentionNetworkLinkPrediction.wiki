@@ -7,4 +7,5 @@
 * [Study twitter mention network](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network)
     + [Parameterize DBSCAN clustering algorithm](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/DBSCAN-parameterization)
 * [Predict social link creation](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction)
-* [Future work]()
+* [Future work](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Future-work)
+* [Spark](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/SPARK)
