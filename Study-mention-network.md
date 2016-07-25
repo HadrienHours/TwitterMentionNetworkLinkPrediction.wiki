@@ -1,3 +1,12 @@
+# Introduction
+
+This part is divided in the following steps:
+* Dividing our period of observation into training and testing periods
+* Extract hashtags and mentions for the different periods: [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network#extract-mentions-and-hashtags)
+* Build hashtag categories: [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network#infer-hashtag-categories)
+* Measure user distance: [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Study-mention-network#compute-user-distance)
+
+# Evolving network, training and testing periods
 The study of the mention network tries to capture the impact of hashtag similarity and link overlap on reciprocal mentions. The idea is to compute the average link overlap and hashtag similarity for users connected in a given mention network and to compare it with overall average link overlap and hashtag similarity.
 
 Please note for this part of the project we work with a specific timeline. Our period of observation, being one year, is divided into growing periods. The first period is 6 weeks, the second period is 7 weeks, the third of 8 weeks,..., etc. Each period is divided in two. The last two weeks being the testing period, the rest period being the training period. So we increase the training period length and observe its impact on the testing period
