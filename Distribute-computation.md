@@ -43,3 +43,10 @@ We also wrote a script to check the list of screen sessions running on remote ma
             echo "$ns screen(s) on $mac"
         fi
     done < <(cat $listm)`
+
+---
+An example of the list machine input file is a tsv file (tab separated values) where the first column contains the name of the machine and the second column the name of the virtual environment to activate.  
+> machine1  environment1  
+> machine2  environment2  
+> machine3  environment1  
+> ...
