@@ -14,3 +14,5 @@ The list of functions tried/written can be found in [this directory](https://git
 ## Tested
 
 ## To debug
+
+One interesting approach that has been started is the inference of the mention network in Spark. Unfortunately, some not yet solved issues raised. One Stackoverflow discussion has been started [here](http://stackoverflow.com/questions/37112770/pyspark-reduce-key-being-a-tuple-values-nested-lists)
