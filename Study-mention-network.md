@@ -239,7 +239,10 @@ with
 * dirTest: folder containing the testing period mentions
 * dirUser: folder containing the user activity for each training period, as inferred in previous section  
 
-Please note that this step is quite long to run (>24h), one way to speed it up is to write into csvfile instead of piping output to gzip (through the use of subprocess). This is a very small change that is implemented in `compute_node_link_overlap_from_list_out_csv.py`.
+Please note that this step is quite long to run (>24h), one way to speed it up is to write into csvfile instead of piping output to gzip (through the use of subprocess). This is a very small change that is implemented in `compute_node_link_overlap_from_list_out_csv.py` and that can be distributed with:  
+```bash
+./distribute_overlap_comptutation_out_csv.sh TrainingMentions.dir TestingMentions.dir UserPerTrainingPeriod.dir Output.dir login listMachines
+```
 
 ## User hashtag similarity
 
