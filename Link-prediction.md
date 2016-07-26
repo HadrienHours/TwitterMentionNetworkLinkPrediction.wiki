@@ -17,6 +17,8 @@ Therefore, the first step is to compute the link overlap between users sharing o
 ./distribute_overlap_compuation.sh: dirTrainingMentions dirOut login listMachines
 ```
 
+Please note that this step is very long to run. One speed it up would be not to write into a gziped file that slow down the running substantially. 
+
 # Hasthag similarity
 
 # Score
