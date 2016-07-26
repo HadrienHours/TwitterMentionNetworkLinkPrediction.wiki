@@ -12,13 +12,10 @@ Therefore, the list of steps is as follows:
 
 # Overlap
 
-Therefore, the first step is to compute the link overlap between users sharing one common neighbor. This is implemented in the function `compute_overlap_score_from_mention_neighbor_dist.py` and distributed on several machines with the following command:  
+Therefore, the first step is to compute the link overlap between users sharing one common neighbor. This is implemented in the function `compute_overlap_score_from_mention_neighbor_dist_out_csv.py` and distributed on several machines with the following command:  
 ```bash
-./distribute_overlap_compuation.sh: dirTrainingMentions dirOut login listMachines
+./distribute_overlap_compuation_out_csv.sh: dirTrainingMentions dirOut login listMachines
 ```
-
-Please note that this step is very long to run. One speed it up would be not to write into a gziped file that slow down the running substantially. 
-
 # Hasthag similarity
 
 # Score
