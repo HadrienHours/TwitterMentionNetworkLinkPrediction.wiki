@@ -1,4 +1,11 @@
 # Intro
+In an attempt to speed up computations, a [Spark](http://spark.apache.org/) cluster was set up using the different LIP machines.
+
+The main idea is to use a distributed database (in our case we use the Hadoop Distributed File System [Hadoop](http://hadoop.apache.org/)) and store the tweets in this database. Then Spark can make use of this distributed database to distribute the different computations on the different machines holding the different parts of the data. One important feature shared with Map/Reduce is the accent put on data locality. Spark will try its best to have the computation running on the same machine that holds the (part of the) data. This reduces moving data on the network and face bandwidth limitations.
+
+One reason for using Spark and not Map/Reduce comes from the optimization of the Spark framework for machine learning inspired jobs. Each time a given work/job is run on a Mapper/Reducer in Map/Reduce the data is deleted from the memory of a given machine. This is counter-efficient for jobs where several passes have to be taken over the data. Spark solves this issues by keeping the data in memory.
+
+In addition, the main reason for using Spark in our work comes from the implementation of the [LDA](https://en.wikipedia.org/wiki/Latent_Dirichlet_allocation) in Spark MLib, the documentation can be found [here](http://spark.apache.org/docs/latest/ml-clustering.html#latent-dirichlet-allocation-lda). LDA is still in an experimental state and its implementation in Python raised several issues, see one raisde in [this Stackoverflow question](http://stackoverflow.com/questions/35583702/from-tf-idf-to-lda-clustering-in-spark-pyspark)
 
 # Existing functions
 
