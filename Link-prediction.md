@@ -16,6 +16,9 @@ Therefore, the first step is to compute the link overlap between users sharing o
 ```bash
 ./distribute_overlap_compuation_out_csv.sh: dirTrainingMentions dirOut login listMachines
 ```
+
+Please note this step is still crazy long. 
+
 # Hasthag similarity
 
 # Score
