@@ -18,14 +18,6 @@ Therefore, the first step is to compute the link overlap between users sharing o
 ```
 
 Please note this step is still crazy long.
----
-![Update](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/blob/master/wiki_mat/HZ_New_Icon.gif) Because of the time it takes to process one period (20h !!), some effort was taken to emphasize the pre-formatting and decrease the computation time. The code can be found [here]() with the main script being `script_compute_link_node_overlap.sh` which distributed version can be launched with the following command:  
-```bash
-./distribute_compute_link_node_overlap.sh trainingMentions.dir testingMentions.dir userActivity.dir output.dir login listMachines
-```  
-Please note that, in this case, we modified the listMachines files to add a column specifying the number of jobs that can be launched on a given machine:  
-> machine  environment  numberJobs  
----
 
 # Hasthag similarity
 
