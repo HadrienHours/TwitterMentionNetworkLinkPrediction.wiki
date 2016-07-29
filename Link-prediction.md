@@ -19,7 +19,7 @@ Therefore, the first step is to compute the link overlap between users sharing o
 
 Please note this step is still crazy long.
 
-[Update](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/blob/master/wiki_mat/HZ_New_Icon.gif)
+![Update](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/blob/master/wiki_mat/HZ_New_Icon.gif)
 
 # Hasthag similarity
 
