@@ -251,7 +251,9 @@ Still, the processing is very long (20hours/period)
 ./distribute_compute_link_node_overlap.sh trainingMentions.dir testingMentions.dir userActivity.dir output.dir login listMachines
 ```  
 Please note that, in this case, we modified the listMachines files to add a column specifying the number of jobs that can be launched on a given machine:  
-> machine  environment  numberJobs  
+
+>machine  environment  numberJobs
+
 ---
 
 
