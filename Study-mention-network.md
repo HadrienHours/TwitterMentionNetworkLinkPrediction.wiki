@@ -239,14 +239,15 @@ with
 * dirTest: folder containing the testing period mentions
 * dirUser: folder containing the user activity for each training period, as inferred in previous section  
 
-Please note that this step is quite long to run (>24h), one way to speed it up is to write into csvfile instead of piping output to gzip (through the use of subprocess). This is a very small change that is implemented in `compute_node_link_overlap_from_list_out_csv.py` and that can be distributed with:  
+Please note that this step is a bit slow, one way to speed it up is to write into csvfile instead of piping output to gzip (through the use of subprocess). This is a very small change that is implemented in `compute_node_link_overlap_from_list_out_csv.py` and that can be distributed with:  
 ```bash
 ./distribute_overlap_comptutation_out_csv.sh TrainingMentions.dir TestingMentions.dir UserPerTrainingPeriod.dir Output.dir login listMachines
 ```  
-Still, the processing is very long (20hours/period)
+Still, the computation can be sped up further by increasing the preformatting
 
 ---
-![Update](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/blob/master/wiki_mat/HZ_New_Icon.gif) Because of the time it takes to process one period (>20h !!), some effort was taken to emphasize the pre-formatting and decrease the computation time. The code can be found [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/tree/master/mention_network_study.dir/study_overlap.dir/reduce_input_size.dir) with the main script being `script_compute_link_node_overlap.sh` which distributed version can be launched with the following command:  
+![Update] (https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/blob/master/wiki_mat/HZ_New_Icon.gif) **BETA VERSION**  
+Because of the time it takes to process one period, some effort was taken to emphasize the pre-formatting and decrease the computation time. The code can be found [here](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/tree/master/mention_network_study.dir/study_overlap.dir/reduce_input_size.dir) with the main script being `script_compute_link_node_overlap.sh` which distributed version can be launched with the following command:  
 ```bash
 ./distribute_compute_link_node_overlap.sh trainingMentions.dir testingMentions.dir userActivity.dir output.dir login listMachines
 ```  
