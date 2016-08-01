@@ -255,7 +255,7 @@ Please note that, in this case, we modified the listMachines files to add a colu
 
 >machine  environment  numberJobs
 
-In this case we manage to reduce the first period processing from 20h to 2h
+In this case we manage to greatly reduce processing time [MISSING FIGURES]
 
 ---
 
