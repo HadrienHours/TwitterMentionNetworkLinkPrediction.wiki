@@ -267,6 +267,7 @@ where _listTestingPeriods_ contains the list of testing period in the (default) 
 > epochTime1_epochTime2  
 
 ---
+
 For plotting the results, one might want to reformat the output file and obtain the number of mentions and tweets for the different training and testing periods. While not central to our study the following lines give some commands to do it.  
  * Obtain the number of training/testing mentions per period: Taking back the folder storing the mentions per period, training and testing. One can simply generate a csv file with number of mention per period with the cmd: 
  
@@ -279,7 +280,7 @@ do
 done > fileout.csv
 ```
 
- * Obtain the number of training/testing tweets per periods.
+ * Obtain the number of training/testing tweets per periods. Importantly, the monthly files must be chronologically sorted (and in the format _userID,epochTime_)  
 ```bash
 ./script_countTweetPerPeriod.sh DirMonthActivity.dir/  list_periods.csv fileout.csv
 ```
