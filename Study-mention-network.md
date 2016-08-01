@@ -266,28 +266,8 @@ One can then compute the average neighbor vs random overlap using the following 
 where _listTestingPeriods_ contains the list of testing period in the (default) format:  
 > epochTime1_epochTime2  
 
-Please refer to the user hashtag similarity section, plot, for extracting the number of tweets and mentions and obtain the same plots we present in the paper
-
-## User hashtag similarity
-
-The function computing user hashtag similarity is computing hashtag similarity for users connected in the mention network of the testing period, _Mi_, based on the hashtags used by these users during the training period, _Pi_. In addition, this function computes the _baseline_ that is the hashtag similarity between users picked randomly among the users that have observed during the training period, _Pi_.
-
-The function responsible of this computation is called `computeaverageusersimilarity.py` and the distribution of the computation of the hashtag similarity for the different periods on different machines is launched with:  
-```bash
-./script_distribute_random_average_similarity_computation.sh HashtagVectors.dir TestingMentions.dir output.dir login listMachines
-```    
-where:  
-* HashtagVectors.dir contains the list of users observed in the different training periods with, for each user, the vector of the occurrences of the hashtags he/she used in the different inferred categories
-* TestingMentions.dir contains the list of mentions happening during the different testing periods
-
-Eventually, to generate the summary file with average hashtag similarity for connected vs random users for each testing period, one can use the following command:  
-```bash
-./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout
-```  
-where _AverageSimNeighborRandom.dir_ is the output directory of the previous command.
-
 ---
-For plotting, one might want to reformat the results and obtain the number of mentions and tweets for the different training and testing periods. While not central to our study the following lines give some commands to do it.  
+For plotting the results, one might want to reformat the output file and obtain the number of mentions and tweets for the different training and testing periods. While not central to our study the following lines give some commands to do it.  
  * Obtain the number of training/testing mentions per period: Taking back the folder storing the mentions per period, training and testing. One can simply generate a csv file with number of mention per period with the cmd: 
  
 ```bash
@@ -309,6 +289,24 @@ paste -d , numberTweetPerTrainingPeriod.csv numberTweetPerTestingPeriod.csv numb
 ``` 
  * Plot the hashtag similarity with network statistics
 ```bash
-python plotClosenessWithNbUsrs_withTrainingPeriodMentionNewtorkSize_and_nb_tweets.py -i inputFilePlot.csv -o output.jpg --notitle --log
+python plotOverlapWithNbUsrs_withTrainingPeriodMentionNewtorkSize_and_nb_tweets.py -i inputFilePlot.csv -o output.jpg --notitle --nolog
 ```
 ---
+
+## User hashtag similarity
+
+The function computing user hashtag similarity is computing hashtag similarity for users connected in the mention network of the testing period, _Mi_, based on the hashtags used by these users during the training period, _Pi_. In addition, this function computes the _baseline_ that is the hashtag similarity between users picked randomly among the users that have observed during the training period, _Pi_.
+
+The function responsible of this computation is called `computeaverageusersimilarity.py` and the distribution of the computation of the hashtag similarity for the different periods on different machines is launched with:  
+```bash
+./script_distribute_random_average_similarity_computation.sh HashtagVectors.dir TestingMentions.dir output.dir login listMachines
+```    
+where:  
+* HashtagVectors.dir contains the list of users observed in the different training periods with, for each user, the vector of the occurrences of the hashtags he/she used in the different inferred categories
+* TestingMentions.dir contains the list of mentions happening during the different testing periods
+
+Eventually, to generate the summary file with average hashtag similarity for connected vs random users for each testing period, one can use the following command:  
+```bash
+./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout
+```  
+where _AverageSimNeighborRandom.dir_ is the output directory of the previous command.
