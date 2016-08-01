@@ -266,7 +266,7 @@ One can then compute the average neighbor vs random overlap using the following 
 where _listTestingPeriods_ contains the list of testing period in the (default) format:  
 > epochTime1_epochTime2  
 
-
+Please refer to the user hashtag similarity section, plot, for extracting the number of tweets and mentions and obtain the same plots we present in the paper
 
 ## User hashtag similarity
 
