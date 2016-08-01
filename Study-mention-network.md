@@ -259,6 +259,14 @@ In this case we manage to greatly reduce processing time [MISSING FIGURES]
 
 ---
 
+One can then compute the average neighbor vs random overlap using the following cmd:  
+```bash
+./script_compute_average_overlap_per_period_neighbor_vs_random.sh input.dir/ listTestingPeriods outputFile
+```  
+where _listTestingPeriods_ contains the list of testing period in the (default) format:  
+> epochTime1_epochTime2  
+
+
 
 ## User hashtag similarity
 
