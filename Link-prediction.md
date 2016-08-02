@@ -34,6 +34,12 @@ where:
 
 # Score
 
+The score, for each couple, is  :
+  
+    > \alpha * overlap + \beta * hashtagSimiliarity
+
+:+1: 
+
 # Optimization based on F-SCORE
 
 # Precision and recall / improvement
