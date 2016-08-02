@@ -62,5 +62,9 @@ Please note \beta comes before \alpha in the input argument order
 
 # Optimization based on F-SCORE
 
+The final parameterization is the choice of the threshold selecting candidates based on their score. To select this threshold, we compute the threshold that gives the best [F measure]()https://en.wikipedia.org/wiki/Precision_and_recall#F-measure, defined as:  
+
+    > F measure = 2*(recall*precision)/(precision+recall)
+
 # Precision and recall / improvement
 
