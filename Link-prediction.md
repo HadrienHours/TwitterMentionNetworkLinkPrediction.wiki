@@ -7,7 +7,7 @@ However, one cannot adopt such simplistic strategy as it would require consideri
 Therefore, the list of steps is as follows:
 * Compute overlap for all users (nodes) that share at least one neighbor
 * Compute hashtag similarity for users with a non zero overlap
-* Compute scores for these users as \alpha * overlap + \beta*hashtagSimilarity
+* Compute scores for these users as \alpha * hashtagSimilarity + \beta* overlap
 * Select top k candidates using a given threshold that maximize a given optimization score (F2score)
 
 # Overlap
@@ -36,7 +36,7 @@ where:
 
 The score, for each couple, is  :
   
-    > \alpha * overlap + \beta * hashtagSimiliarity
+    > \alpha * hashtagSimiliarity + \beta * overlap
 
 :hand: Not all couples of users for which overlap was computed correspond to users for whom hashtag were observed and assigned to a given directory. The first script, therefore, is just a join between overlap and hashsim.
 
@@ -49,6 +49,16 @@ listMachines:
 
 Please note that, due the noisy hashtag data, the few number of hashtags used by users. One can notice that the discriminating factor in building candidates is the number of users having hashtag categories. :high_brightness: Point to improve.  
 One should not be surprised to see sometimes less than 1% (little training data) of overlap candidate being eventually considered because of scarce hashtag similarity data.
+
+The next step is then to compute the score as 
+
+    > \alpha * hashsim + \beta * overlap
+
+with the function `script_compute_closeness_n_overlap_score_with_weights.sh` distributed with following cmd:  
+```bash
+./distribute_compute_closeness_n_overlap_score.sh dirOverlapHashSimPerTraininPeriod beta alpha dirOut login listMachines
+```  
+Please note \beta comes before \alpha in the input argument order
 
 # Optimization based on F-SCORE
 
