@@ -47,7 +47,8 @@ listMachines:
 
     > machineName Environment maxNumberJobs
 
-
+Please note that, due the noisy hashtag data, the few number of hashtags used by users. One can notice that the discriminating factor in building candidates is the number of users having hashtag categories. :high_brightness: Point to improve.  
+One should not be surprised to see sometimes less than 1% (little training data) of overlap candidate being eventually considered because of scarce hashtag similarity data.
 
 # Optimization based on F-SCORE
 
