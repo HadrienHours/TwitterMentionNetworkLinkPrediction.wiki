@@ -71,3 +71,13 @@ The final parameterization is the choice of the threshold selecting candidates b
 
 # Precision and recall / improvement
 
+The first idea is to flag each couple in training period for which a score was computed as _correct_ or _wrong_ in the sense that a link **was created** between this two users in the following testing period.
+
+Then, for different it becomes straightforward to compute the recall / precision.
+
+For the first step, we select the couple of users adjacent in the training mention network that were also present in the testing period and assign them the overlap/hashsim training score. This is implemented in the function `` and distributed with the following cmd:  
+
+```bash
+./distribute_assignscoreToTestingFile.sh dirMentionScoreTrainPeriod dirMentionTestPeriod dirOut login listMachines
+```
+
