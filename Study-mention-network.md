@@ -311,3 +311,5 @@ Eventually, to generate the summary file with average hashtag similarity for con
 ./script_compute_simmention_vs_simrandom_perperiod.sh AverageSimNeighborRandom.dir fileout
 ```  
 where _AverageSimNeighborRandom.dir_ is the output directory of the previous command.
+
+Please, refer to the previous section describing the computation of user link overlap for how to obtain the plots presented in the paper for the hashtag similarity
