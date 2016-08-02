@@ -17,9 +17,19 @@ Therefore, the first step is to compute the link overlap between users sharing o
 ./distribute_overlap_compuation_out_csv.sh: dirTrainingMentions dirOut login listMachines
 ```
 
-Please note this step is quite long.
-
 # Hasthag similarity
+
+The previous step gives us, for each training period, the list of couple of users whose overlap is strictly positive. We then compute hashtag similarity for these couples of users. This function is implemented in `computeaverageusersimilarity_fromOverlapCouples.py` and distributed using the following command:  
+```bash
+./script_distribute_similarity_computation_nonzerooverlap.sh: dirCatVectors dirCouples dirOut login listMachines
+```  
+where:  
+* _dirCatVectors_ is the directory containing the hashtag category vectors for the users observed in each training period
+* _dirCouples_ is a directory containing the list of couples of users with non zero overlap for each training period
+* _dirOut_ the output directory
+* _loging_ userName to use for connecting to remote machines
+* _listMachiens_ the list of machines to which we can ssh and launch virtual environment with following format:  
+    > MachineName Environment maxNumberJobs
 
 # Score
 
