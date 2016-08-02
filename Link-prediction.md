@@ -41,8 +41,13 @@ The score, for each couple, is  :
 :hand: Not all couples of users for which overlap was computed correspond to users for whom hashtag were observed and assigned to a given directory. The first script, therefore, is just a join between overlap and hashsim.
 
 ```bash
-distributeStuff
-```
+./distribute_merge_overlap_hashsim.sh: dirOverlapPerTraininPeriod dirHashSimPerTraininPerio dirOut login listMachines
+```  
+listMachines:
+
+    > machineName Environment maxNumberJobs
+
+
 
 # Optimization based on F-SCORE
 
