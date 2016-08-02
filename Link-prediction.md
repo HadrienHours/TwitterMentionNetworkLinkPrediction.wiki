@@ -75,9 +75,14 @@ The first idea is to flag each couple in training period for which a score was c
 
 Then, for different it becomes straightforward to compute the recall / precision.
 
-For the first step, we select the couple of users adjacent in the training mention network that were also present in the testing period and assign them the overlap/hashsim training score. This is implemented in the function `` and distributed with the following cmd:  
+For the first step, we select the couple of users adjacent in the training mention network that were also present in the testing period and assign them the overlap/hashsim training score. This is implemented in the function `assignscoreToTestingFile.sh` and distributed with the following cmd:  
 
 ```bash
 ./distribute_assignscoreToTestingFile.sh dirMentionScoreTrainPeriod dirMentionTestPeriod dirOut login listMachines
 ```
 
+With this output, it is then easy to add a flag to each link candidate indicating if this candidate link will be actually created in the testing period or not. This is implemented in the function `script_assign_flag_selection_compressed.sh`, distributed with the following cmd:  
+```bash
+./script_distribute_assign_selection_flag_compressed.sh dirMentionScoreTrainPeriod dirMentionScoreTestPeriod dirOut listMachines login
+```  
+where _dirMentionScoreTestPeriod_ is the output of the previous command
