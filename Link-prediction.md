@@ -8,7 +8,7 @@ Therefore, the list of steps is as follows:
 * Compute overlap for all users (nodes) that share at least one neighbor
 * Compute hashtag similarity for users with a non zero overlap
 * Compute scores for these users as \alpha * hashtagSimilarity + \beta* overlap
-* Select top k candidates using a given threshold that maximize a given optimization score (F2score)
+* Select top k candidates using a given threshold that maximize a given optimization score (F measure)
 
 # Overlap
 
