@@ -28,7 +28,8 @@ where:
 * _dirCouples_ is a directory containing the list of couples of users with non zero overlap for each training period
 * _dirOut_ the output directory
 * _loging_ userName to use for connecting to remote machines
-* _listMachiens_ the list of machines to which we can ssh and launch virtual environment with following format:  
+* _listMachines_ the list of machines to which we can ssh and launch virtual environment with following format: 
+ 
     > MachineName Environment maxNumberJobs
 
 # Score
