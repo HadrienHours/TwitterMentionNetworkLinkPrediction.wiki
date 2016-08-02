@@ -5,9 +5,10 @@ The main idea behind predicting mention links in the Twitter mention network is 
 However, one cannot adopt such simplistic strategy as it would require considering all possible links (n^2). A simplification used in our (first) approach is to only consider links with a non zero potential overlap, translating in considering only links sharing (at least) one common neighbor.
 
 Therefore, the list of steps is as follows:
-* Compute overlap for all users (nodes) that share at least one neighbor
-* Compute hashtag similarity for users with a non zero overlap
-* Compute scores for these users as \alpha * hashtagSimilarity + \beta* overlap
+* Compute overlap for all users (nodes) that share at least one neighbor [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#overlap)
+* Compute hashtag similarity for users with a non zero overlap [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#hasthag-similarity)
+* Compute scores for these users as \alpha * hashtagSimilarity + \beta* overlap [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#score)
+* Compute recall and precision for different thresholds
 * Select top k candidates using a given threshold that maximize a given optimization score (F measure)
 
 # Overlap
@@ -59,6 +60,8 @@ with the function `script_compute_closeness_n_overlap_score_with_weights.sh` dis
 ./distribute_compute_closeness_n_overlap_score.sh dirOverlapHashSimPerTraininPeriod beta alpha dirOut login listMachines
 ```  
 Please note \beta comes before \alpha in the input argument order
+
+# Precision and recall
 
 # Optimization based on F-SCORE
 
