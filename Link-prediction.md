@@ -8,8 +8,8 @@ Therefore, the list of steps is as follows:
 * Compute overlap for all users (nodes) that share at least one neighbor [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#overlap)
 * Compute hashtag similarity for users with a non zero overlap [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#hasthag-similarity)
 * Compute scores for these users as \alpha * hashtagSimilarity + \beta* overlap [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#score)
-* Compute recall and precision for different thresholds
-* Select top k candidates using a given threshold that maximize a given optimization score (F measure)
+* Compute recall and precision for different thresholds [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#precision-and-recall)
+* Select top k candidates using a given threshold that maximize a given optimization score (F measure) [Jump](https://github.com/HadrienHours/TwitterMentionNetworkLinkPrediction/wiki/Link-prediction#optimization-based-on-f-score)
 
 # Overlap
 
