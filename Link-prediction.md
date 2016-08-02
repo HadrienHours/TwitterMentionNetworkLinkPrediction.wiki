@@ -38,7 +38,11 @@ The score, for each couple, is  :
   
     > \alpha * overlap + \beta * hashtagSimiliarity
 
-:+1: 
+:hand: Not all couples of users for which overlap was computed correspond to users for whom hashtag were observed and assigned to a given directory. The first script, therefore, is just a join between overlap and hashsim.
+
+```bash
+distributeStuff
+```
 
 # Optimization based on F-SCORE
 
