@@ -97,6 +97,15 @@ The function implementing the corresponding search is `script_extract_best_harmo
 ```  
 Where _dirInputs_ corresponds to the directory where the different precision and recall for the different periods, for different thresholds, are stored.
 
+One can plot the different precision / recall / Fmeasure using the function `plotPrecRecFscore.py`. The function accepts up to 6 inputs, however its running might seem a bit tedious to launch. That's why we give an example below
+```bash
+python plotPrecRecFscore.py -i1 <(zcat file1.tgz) -i2 <(zcat file2.tgz) -i3 <(zcat file3.tgz) -i4 <(zcat file4.tgz) -i5 <(zcat file5.tgz) -i6 <(zcat file6.tgz) -l1 'legend1' -l2 'legend2' -l3 'legend3' -l4 'legend4' -l5 'legend5' -l6 'legend6' -d dim -t 'title' --log -o output,jpg
+```  
+where _d_ takes the following values for the different metricsv:
+* d = 2: **precision**
+* d = 3: **recall**
+* d = 4: **Fmeasure**
+
 # Precision and recall / improvement
 
 The baseline used for comparing our approach including homophily to the one based on the complex network structural properties only is obtained by setting an overlap weight to **1.0** and an hashtag similarity weight of **0.0** in the computation of the score. 
