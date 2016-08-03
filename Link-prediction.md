@@ -99,4 +99,4 @@ Where _dirInputs_ corresponds to the directory where the different precision and
 
 # Precision and recall / improvement
 
-
+The baseline used for comparing our approach including homophily to the one based on the complex network structural properties only is obtained by setting an overlap weight to **1.0** and an hashtag similarity weight of **0.0** in the computation of the score. 
