@@ -116,3 +116,10 @@ python computePercentageImprovementOverlap.py -ir refFile.csv -ic candidate.csv 
 ```
 
 where _refFile.csv_ and _candidate.csv_ are the output files when extracting best Fmeasure for each period.
+
+---
+
+The percentage of improvement can be plotted using the function _plotImprovement3.py_ that takes three inputs and can be run as:  
+```bash
+python plotImprovement3.py -i1 percentageFile1.csv -i2 percentageFile2.csv -i3 percentageFile3.csv -l1 'legend1' -l2 'legend2' -l3 'legend3' --log ouput.jpg
+```
