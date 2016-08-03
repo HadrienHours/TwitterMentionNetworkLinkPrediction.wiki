@@ -79,6 +79,12 @@ With this output, it is then easy to add a flag to each link candidate indicatin
 ```  
 where _dirMentionScoreTestPeriod_ is the output of the previous command
 
+The following step is then to compute, for different threshold, the candidates correctly / wrongly selected, meaning the precision and recall. This is implemented in `optimized_threshold_precision_overlap_min_max_threshold_compressed_files.py`, that can be distributed on different machines with the following command:  
+```bash
+./script_distribute_computation_precision_recall_min_max.sh flagged_training_mentions_with_scores.dir precision_and_recall minThreshold maxThreshold stepThreshold listMachines login
+```  
+where _minThreshold_, _maxThreshold_ and _stepThreshold_ define the range of threshold for selecting candidates that will be tested
+
 # Optimization based on F-SCORE
 
 The final parameterization is the choice of the threshold selecting candidates based on their score. To select this threshold, we compute the threshold that gives the best [F measure](https://en.wikipedia.org/wiki/Precision_and_recall#F-measure), defined as:  
