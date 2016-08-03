@@ -109,3 +109,10 @@ where _d_ takes the following values for the different metricsv:
 # Precision and recall / improvement
 
 The baseline used for comparing our approach including homophily to the one based on the complex network structural properties only is obtained by setting an overlap weight to **1.0** and an hashtag similarity weight of **0.0** in the computation of the score. 
+
+The function `computePercentageImprovementOverlap.py` compute the percentage of improvement in terms of precision, recall and Fmeasure between two inputs, one serving as reference, the second one serving as candidate.  
+```bash
+python computePercentageImprovementOverlap.py -ir refFile.csv -ic candidate.csv -o output.csv
+```
+
+where _refFile.csv_ and _candidate.csv_ are the output files when extracting best Fmeasure for each period.
