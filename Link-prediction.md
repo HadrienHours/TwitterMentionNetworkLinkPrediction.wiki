@@ -91,6 +91,12 @@ The final parameterization is the choice of the threshold selecting candidates b
 
     > F measure = 2*(recall*precision)/(precision+recall)
 
+The function implementing the corresponding search is `script_extract_best_harmonic_mean.sh`, that can be launched as follows:  
+```bash
+./script_extract_best_harmonic_mean.sh dirInputs fileOut.csv
+```  
+Where _dirInputs_ corresponds to the directory where the different precision and recall for the different periods, for different thresholds, are stored.
+
 # Precision and recall / improvement
 
 
